@@ -8,7 +8,9 @@ Render 对此账号要求银行卡验证，当前改用 Cloudflare Workers。请
 
 ## 部署状态
 
-本目录为准备发布的源码，不表示网站已上线。GitHub 目标仓库：`linianan-23/evoguard`。
+网站已部署：https://evoguard.evoguard.workers.dev
+
+2026-12-06 已验证公开首页、邀请码登录、匿名拒绝、会话隔离、离线评测/发布/回退、一次真实豆包图片审核及退出清理。真实调用测试成功，返回人工复核建议；这不代表已验证所有素材类型的准确性或所有地区的网络连通性。源码仓库：`linianan-23/evoguard`。
 
 ## 功能
 
