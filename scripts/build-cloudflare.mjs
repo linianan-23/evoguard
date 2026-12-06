@@ -1,0 +1,12 @@
+import {cp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';
+await rm('dist',{recursive:true,force:true});await cp('static','dist',{recursive:true});await mkdir('dist/vendor',{recursive:true});
+for(const f of ['pdf.min.mjs','pdf.worker.min.mjs'])await cp('node_modules/pdfjs-dist/build/'+f,'dist/vendor/'+f);
+for(const d of ['cmaps','standard_fonts'])await cp('node_modules/pdfjs-dist/'+d,'dist/vendor/'+d,{recursive:true});
+await cp('node_modules/pdfjs-dist/LICENSE','dist/vendor/PDFJS-LICENSE.txt');
+await cp('cloudflare/browser.js','dist/cloudflare-browser.js');
+let index=await readFile('dist/index.html','utf8');index=index.replace('</head>','<script src="/cloudflare-browser.js" defer></script></head>');await writeFile('dist/index.html',index);
+let auth=await readFile('dist/public-auth.js','utf8');auth=auth.replace('图片与审核记录临时保存在本服务，仅当前会话可查看；免费服务休眠或重启会清空，重要结果请及时导出。会话最长24小时，退出可清空记录。邀请码累计调用次数另存数据库，不因重启或退出恢复。','图片仅缓存在本浏览器，真实审核时发送至豆包；文字与审核记录保存在 Neon，仅当前会话可访问。会话最长24小时，过期数据在后续登录时清理，退出删除当前记录。邀请码累计次数持久保存，不因退出或重启恢复。');await writeFile('dist/public-auth.js',auth);
+await writeFile('dist/_headers',`/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: same-origin\n  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; script-src 'self'; style-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'\n  Cache-Control: no-cache\n`);
+await writeFile('dist/cloudflare-extra.css','.cloud-note{padding:14px 18px;border:1px solid #37564a;border-radius:12px;color:#b7d5c8;line-height:1.7;margin-bottom:18px;font-size:13px}\n');
+index=index.replace('</head>','<link rel="stylesheet" href="/cloudflare-extra.css"></head>');await writeFile('dist/index.html',index);
+console.log('Cloudflare assets built; secrets and server sources excluded.');

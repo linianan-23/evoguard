@@ -1,0 +1,18 @@
+{
+  "name": "evoguard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-cloudflare.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "node --test cloudflare/*.test.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  },
+  "packageManager": "pnpm@11.25.0"
+}

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker,{demoReview,evaluate,validateResult,validateImages,boundedText} from './worker.mjs';
+const fixture=()=>({verdict:'allow',category:'功效宣传',reason:'检查',suggestion:'补证',evidence_status:'充分',evidence:[],gaps:[],claims:[{statement:'有效',kind:'直接表述',quote:'有效',image_indices:[],status:'部分支持',material_ids:[1],assessment:'需核验',missing:[],next_step:'补证'}],comparison:{observations:[],limitations:[]},endorsement:{observations:[],missing:[]},provenance:'来源未确认'});
+test('normal counterexamples prevent broad policy release',()=>{assert.equal(evaluate('balanced','base').passed,true);assert.equal(evaluate('broad','base').passed,false);assert.equal(demoReview('科普：不要相信三天见效的宣传，不推销任何商品。','balanced').verdict,'allow');});
+test('model partial support cannot become scientific approval',()=>{const out=validateResult(fixture(),'有效',[],[{id:1}]);assert.equal(out.verdict,'review');assert.equal(out.claims[0].status,'已提供待核验');});
+test('fabricated material and image references are rejected',()=>{assert.throws(()=>validateResult(fixture(),'有效',[],[]));const out=fixture();out.claims[0].image_indices=[2];assert.throws(()=>validateResult(out,'有效',[{}],[{id:1}]));});
+test('unmatched block evidence becomes review',()=>{const out=fixture();out.verdict='block';out.evidence=[{source:'text',quote:'虚构证据',meaning:'判断'}];assert.equal(validateResult(out,'有效',[],[{id:1}]).verdict,'review');});
+test('bad image content and large batches fail before model use',()=>{assert.throws(()=>validateImages({images:Array(7).fill({})}));assert.throws(()=>validateImages({image:'data:image/png;base64,YWJjZA=='}));});
+test('oversized streaming bodies are bounded even without content-length',async()=>{await assert.rejects(boundedText(new Response('x'.repeat(100)),50),{status:413});});
+test('missing configuration fails closed, health remains available',async()=>{const response=await worker.fetch(new Request('https://demo.workers.dev/api/state'),{});assert.equal(response.status,503);const health=await worker.fetch(new Request('https://demo.workers.dev/healthz'),{});assert.equal((await health.json()).configured,false);});

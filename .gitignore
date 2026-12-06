@@ -9,3 +9,7 @@ node_modules/
 preview-*.png
 private-data/
 .venv/
+
+dist/
+.wrangler/
+.dev.vars*

@@ -2,6 +2,10 @@
 
 AIGC 图文广告审核演示项目。公开首页，邀请码访问真实豆包审核。AI 输出用于辅助人工核验，不认证功效、肖像授权或报告真伪。
 
+## 当前部署方式：Cloudflare Free + Neon Free
+
+Render 对此账号要求银行卡验证，当前改用 Cloudflare Workers。请按 [Cloudflare 上线步骤](DEPLOY_CLOUDFLARE.md) 操作。`render.yaml` 和以下 Python 说明作为旧方案保留，不代表要在 Render 创建资源。Cloudflare 的图片压缩、本地图片缓存、PDF 提取和数据保留规则以新版步骤为准。
+
 ## 部署状态
 
 本目录为准备发布的源码，不表示网站已上线。GitHub 目标仓库：`linianan-23/evoguard`。
