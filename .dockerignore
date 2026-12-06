@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!server.py
+!evidence.py
+!public_app.py
+!static/
+!static/**
+
+!quota.py

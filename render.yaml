@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: evoguard
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: INVITE_CODES
+        sync: false
+      - key: ARK_API_KEY
+        sync: false
+      - key: ARK_MODEL
+        value: doubao-seed-2-0-lite-260428
+      - key: TOTAL_CALL_LIMIT
+        value: '40'
+      - key: INVITE_CALL_LIMIT
+        value: '3'

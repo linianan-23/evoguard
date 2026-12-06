@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.sqlite3*
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+preview-*.png
+private-data/
+.venv/
